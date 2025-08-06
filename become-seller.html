@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Seller - Flipkart Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #2874f0 60%, #1856b6 100%);
+            font-family: 'Roboto', sans-serif;
+        }
+        .seller-container {
+            max-width: 480px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(40,116,240,0.18);
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .seller-container .back-btn {
+            align-self: flex-start;
+            margin-bottom: 16px;
+            background: #2874f0;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(40,116,240,0.08);
+            transition: background 0.3s;
+        }
+        .seller-container .back-btn:hover {
+            background: #1856b6;
+        }
+        .seller-container h2 {
+            color: #2874f0;
+            margin-bottom: 32px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .seller-container input, .seller-container textarea {
+            width: 90%;
+            padding: 14px;
+            margin-bottom: 22px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            background: #f9f9f9;
+            color: #222;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(40,116,240,0.08);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .seller-container button {
+            width: 100%;
+            background: #2874f0;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(40,116,240,0.12);
+            letter-spacing: 0.5px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .seller-container button:hover {
+            background: #1856b6;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="seller-container">
+        <button class="back-btn" onclick="window.history.back()">&#8592; Back</button>
+        <div style="width:96px;height:96px;border-radius:50%;background:#2874f0;display:flex;align-items:center;justify-content:center;margin-bottom:24px;box-shadow:0 2px 8px rgba(40,116,240,0.18);">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" style="display:flex;"><circle cx="12" cy="8" r="4" fill="#fff"/><rect x="6" y="14" width="12" height="6" rx="3" fill="#fff"/></svg>
+        </div>
+        <h2>Become a Seller</h2>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email Address">
+        <input type="text" placeholder="Phone Number">
+        <textarea rows="4" placeholder="Business Details"></textarea>
+        <button>Register as Seller</button>
+    </div>
+</body>
+</html>

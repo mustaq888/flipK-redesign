@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More - Flipkart Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #2874f0 60%, #1856b6 100%);
+            font-family: 'Roboto', sans-serif;
+        }
+        .more-container {
+            max-width: 480px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(40,116,240,0.18);
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .more-container h2 {
+            color: #2874f0;
+            margin-bottom: 32px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .more-container ul {
+            width: 90%;
+            margin-bottom: 24px;
+            padding-left: 20px;
+            color: #222;
+            font-size: 16px;
+        }
+        .more-container li {
+            margin-bottom: 12px;
+        }
+        .more-container .back-btn {
+            align-self: flex-start;
+            margin-bottom: 16px;
+            background: #2874f0;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(40,116,240,0.08);
+            transition: background 0.3s;
+        }
+        .more-container .back-btn:hover {
+            background: #1856b6;
+        }
+    </style>
+</head>
+<body>
+    <div class="more-container">
+        <button class="back-btn" onclick="window.history.back()">&#8592; Back</button>
+        <h2>More Options</h2>
+        <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;">
+            <a href="customer-care.html" style="width:90%;"><button class="back-btn" style="width:100%;background:#2874f0;color:#fff;">Customer Care</button></a>
+            <a href="advertise.html" style="width:90%;"><button class="back-btn" style="width:100%;background:#2874f0;color:#fff;">Advertise</button></a>
+            <a href="gift-cards.html" style="width:90%;"><button class="back-btn" style="width:100%;background:#2874f0;color:#fff;">Gift Cards</button></a>
+            <a href="download-app.html" style="width:90%;"><button class="back-btn" style="width:100%;background:#2874f0;color:#fff;">Download App</button></a>
+            <a href="help-center.html" style="width:90%;"><button class="back-btn" style="width:100%;background:#2874f0;color:#fff;">Help Center</button></a>
+        </div>
+    </div>
+</body>
+</html>

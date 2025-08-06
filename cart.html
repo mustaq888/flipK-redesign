@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Flipkart Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #2874f0 60%, #1856b6 100%);
+            font-family: 'Roboto', sans-serif;
+        }
+        .cart-container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(40,116,240,0.18);
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .cart-container .back-btn {
+            align-self: flex-start;
+            margin-bottom: 16px;
+            background: #2874f0;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(40,116,240,0.08);
+            transition: background 0.3s;
+        }
+        .cart-container .back-btn:hover {
+            background: #1856b6;
+        }
+        .cart-container h2 {
+            color: #2874f0;
+            margin-bottom: 32px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .cart-items {
+            width: 100%;
+            margin-bottom: 24px;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .cart-item-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #222;
+        }
+        .cart-item-qty {
+            font-size: 16px;
+            color: #2874f0;
+        }
+        .cart-empty {
+            color: #888;
+            font-size: 18px;
+            text-align: center;
+            margin: 32px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-container">
+        <button class="back-btn" onclick="window.history.back()">&#8592; Back</button>
+        <h2>Your Cart</h2>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-empty" id="cart-empty">Your cart is empty.</div>
+    </div>
+    <script>
+        // Example cart data, replace with real logic as needed
+        var cart = JSON.parse(localStorage.getItem('cart')) || [];
+        var cartItemsDiv = document.getElementById('cart-items');
+        var cartEmptyDiv = document.getElementById('cart-empty');
+        if (cart.length > 0) {
+            cartEmptyDiv.style.display = 'none';
+            cart.forEach(function(item) {
+                var div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = '<span class="cart-item-name">' + item.name + '</span>' +
+                                '<span class="cart-item-qty">Qty: ' + item.qty + '</span>';
+                cartItemsDiv.appendChild(div);
+            });
+        } else {
+            cartItemsDiv.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

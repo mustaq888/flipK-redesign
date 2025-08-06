@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Flipkart Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-container {
+            opacity: 0;
+            transform: scale(0.95) translateY(40px);
+            filter: blur(8px);
+            transition:
+                opacity 0.7s cubic-bezier(.4,0,.2,1),
+                transform 0.7s cubic-bezier(.4,0,.2,1),
+                filter 0.7s cubic-bezier(.4,0,.2,1);
+        }
+        .login-container.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            filter: blur(0);
+            box-shadow: 0 8px 32px rgba(40,116,240,0.18);
+        }
+        body {
+            background: linear-gradient(135deg, #2874f0 60%, #1856b6 100%);
+            font-family: Arial, sans-serif;
+        }
+        .login-container {
+            max-width: 400px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(40,116,240,0.18);
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        .login-container h2 {
+            color: #222;
+            margin-bottom: 32px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: none;
+        }
+        .login-container input {
+            width: 90%;
+            padding: 14px;
+            margin-bottom: 22px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 18px;
+            background: #fff;
+            color: #222;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(40,116,240,0.08);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .login-container button {
+            width: 100%;
+            background: #2874f0;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(40,116,240,0.12);
+            letter-spacing: 0.5px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .login-container button:hover {
+            background: #1856b6;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="login-animate">
+        <button onclick="window.history.back()" style="align-self:flex-start;margin-bottom:16px;background:#eee;color:#2874f0;border:none;padding:8px 18px;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(40,116,240,0.08);transition:background 0.3s;">&#8592; Back</button>
+        <h2>Login to Flipkart</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <div id="login-message" style="color:#ff5252;margin-top:16px;text-align:center;"></div>
+    </div>
+    <script>
+        function login() {
+            var username = document.getElementById('username').value;
+            var password = document.getElementById('password').value;
+            var message = document.getElementById('login-message');
+            if (username === '' || password === '') {
+                message.textContent = 'Please enter both username and password.';
+                return;
+            }
+            // Demo: Accept any non-empty credentials
+            message.style.color = '#388e3c';
+            message.textContent = 'Login successful!';
+            setTimeout(function() {
+                window.location.href = 'index.html';
+            }, 1200);
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                document.getElementById('login-animate').classList.add('visible');
+            }, 100);
+        });
+    </script>
+</body>
+</html>
